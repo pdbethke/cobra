@@ -1,0 +1,717 @@
+{
+  "format": "corral-mutants-2",
+  "files": {
+    "bash_completions.go": {
+      "parent_sha256": "7370190d5344eec0325b2fd2dd7a0f39ca2acc5881f818adb5124b16ee7ac507",
+      "mutants": [
+        {
+          "id": "s0/m1",
+          "span": {
+            "Start": 462,
+            "End": 463
+          },
+          "search": "\t\tcase BashCompFilenameExt:\n\t\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    flags_with_completion+=(%q)\\n\", name))",
+          "replace": "\t\tcase BashCompFilenameExt:\n\t\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    flags_with_completion+=(%s)\\n\", name))"
+        },
+        {
+          "id": "s0/m2",
+          "span": {
+            "Start": 469,
+            "End": 471
+          },
+          "search": "\t\t\t\text = \"_filedir\"\n\t\t\t}\n\t\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    flags_completion+=(%q)\\n\", ext))",
+          "replace": "\t\t\t\text = \"_filedir\"\n\t\t\t}\n\t\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    flags_completion+=(%s)\\n\", ext))"
+        },
+        {
+          "id": "s0/m3",
+          "span": {
+            "Start": 477,
+            "End": 477
+          },
+          "search": "\t\t\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    flags_completion+=(%q)\\n\", handlers))",
+          "replace": "\t\t\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    flags_completion+=(%s)\\n\", handlers))"
+        },
+        {
+          "id": "s0/m4",
+          "span": {
+            "Start": 488,
+            "End": 490
+          },
+          "search": "\t\t\t\text = \"_filedir -d\"\n\t\t\t}\n\t\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    flags_completion+=(%q)\\n\", ext))",
+          "replace": "\t\t\t\text = \"_filedir -d\"\n\t\t\t}\n\t\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    flags_completion+=(%s)\\n\", ext))"
+        },
+        {
+          "id": "s0/m5",
+          "span": {
+            "Start": 472,
+            "End": 473
+          },
+          "search": "\t\tcase BashCompCustom:\n\t\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    flags_with_completion+=(%q)\\n\", name))",
+          "replace": "\t\tcase BashCompCustom:\n\t\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    flags_with_completion+=(%s)\\n\", name))"
+        },
+        {
+          "id": "s0/m6",
+          "span": {
+            "Start": 481,
+            "End": 482
+          },
+          "search": "\t\tcase BashCompSubdirsInDir:\n\t\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    flags_with_completion+=(%q)\\n\", name))",
+          "replace": "\t\tcase BashCompSubdirsInDir:\n\t\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    flags_with_completion+=(%s)\\n\", name))"
+        },
+        {
+          "id": "s1/m1",
+          "span": {
+            "Start": 566,
+            "End": 569
+          },
+          "search": "\tcmd.NonInheritedFlags().VisitAll(func(flag *pflag.Flag) {\n\t\tif nonCompletableFlag(flag) {\n\t\t\treturn\n\t\t}",
+          "replace": "\tcmd.NonInheritedFlags().VisitAll(func(flag *pflag.Flag) {\n\t\tif false \u0026\u0026 nonCompletableFlag(flag) {\n\t\t\treturn\n\t\t}"
+        },
+        {
+          "id": "s1/m2",
+          "span": {
+            "Start": 580,
+            "End": 583
+          },
+          "search": "\tcmd.InheritedFlags().VisitAll(func(flag *pflag.Flag) {\n\t\tif nonCompletableFlag(flag) {\n\t\t\treturn\n\t\t}",
+          "replace": "\tcmd.InheritedFlags().VisitAll(func(flag *pflag.Flag) {\n\t\tif false \u0026\u0026 nonCompletableFlag(flag) {\n\t\t\treturn\n\t\t}"
+        },
+        {
+          "id": "s1/m3",
+          "span": {
+            "Start": 566,
+            "End": 569
+          },
+          "search": "\tcmd.NonInheritedFlags().VisitAll(func(flag *pflag.Flag) {\n\t\tif nonCompletableFlag(flag) {\n\t\t\treturn\n\t\t}",
+          "replace": "\tcmd.NonInheritedFlags().VisitAll(func(flag *pflag.Flag) {\n\t\tif !nonCompletableFlag(flag) {\n\t\t\treturn\n\t\t}"
+        },
+        {
+          "id": "s1/m4",
+          "span": {
+            "Start": 580,
+            "End": 583
+          },
+          "search": "\tcmd.InheritedFlags().VisitAll(func(flag *pflag.Flag) {\n\t\tif nonCompletableFlag(flag) {\n\t\t\treturn\n\t\t}",
+          "replace": "\tcmd.InheritedFlags().VisitAll(func(flag *pflag.Flag) {\n\t\tif flag.Hidden \u0026\u0026 len(flag.Deprecated) \u003e 0 {\n\t\t\treturn\n\t\t}"
+        },
+        {
+          "id": "s1/m5",
+          "span": {
+            "Start": 566,
+            "End": 569
+          },
+          "search": "\tcmd.NonInheritedFlags().VisitAll(func(flag *pflag.Flag) {\n\t\tif nonCompletableFlag(flag) {\n\t\t\treturn\n\t\t}",
+          "replace": "\tcmd.NonInheritedFlags().VisitAll(func(flag *pflag.Flag) {\n\t\tif flag.Hidden {\n\t\t\treturn\n\t\t}"
+        },
+        {
+          "id": "s2/m1",
+          "span": {
+            "Start": 697,
+            "End": 697
+          },
+          "search": "\treturn flag.Hidden || len(flag.Deprecated) \u003e 0",
+          "replace": "\treturn flag.Hidden"
+        },
+        {
+          "id": "s2/m2",
+          "span": {
+            "Start": 697,
+            "End": 697
+          },
+          "search": "\treturn flag.Hidden || len(flag.Deprecated) \u003e 0",
+          "replace": "\treturn len(flag.Deprecated) \u003e 0"
+        },
+        {
+          "id": "s2/m3",
+          "span": {
+            "Start": 654,
+            "End": 657
+          },
+          "search": "\t\tif !c.IsAvailableCommand() \u0026\u0026 c != cmd.helpCommand {\n\t\t\tcontinue\n\t\t}\n\t\tgen(buf, c)",
+          "replace": "\t\tif !c.IsAvailableCommand() \u0026\u0026 c == cmd.helpCommand {\n\t\t\tcontinue\n\t\t}\n\t\tgen(buf, c)"
+        },
+        {
+          "id": "s2/m4",
+          "span": {
+            "Start": 669,
+            "End": 669
+          },
+          "search": "\tWriteStringAndCheck(buf, fmt.Sprintf(\"    last_command=%q\\n\", commandName))",
+          "replace": "\tWriteStringAndCheck(buf, fmt.Sprintf(\"    last_command=%s\\n\", commandName))"
+        },
+        {
+          "id": "s2/m5",
+          "span": {
+            "Start": 697,
+            "End": 697
+          },
+          "search": "\treturn flag.Hidden || len(flag.Deprecated) \u003e 0",
+          "replace": "\treturn flag.Hidden \u0026\u0026 len(flag.Deprecated) \u003e 0"
+        },
+        {
+          "id": "s3/m1",
+          "span": {
+            "Start": 597,
+            "End": 600
+          },
+          "search": "\t\tif nonCompletableFlag(flag) {\n\t\t\treturn\n\t\t}\n\t\tif _, ok := flag.Annotations[BashCompOneRequiredFlag]; ok {",
+          "replace": "\t\tif false \u0026\u0026 nonCompletableFlag(flag) {\n\t\t\treturn\n\t\t}\n\t\tif _, ok := flag.Annotations[BashCompOneRequiredFlag]; ok {"
+        },
+        {
+          "id": "s3/m2",
+          "span": {
+            "Start": 648,
+            "End": 648
+          },
+          "search": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    noun_aliases+=(%q)\\n\", value))",
+          "replace": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    noun_aliases+=(%s)\\n\", value))"
+        },
+        {
+          "id": "s3/m3",
+          "span": {
+            "Start": 609,
+            "End": 609
+          },
+          "search": "\t\t\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    must_have_one_flag+=(\\\"-%s\"+cbn, flag.Shorthand))",
+          "replace": "\t\t\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    must_have_one_flag+=(-%s)\\n\", flag.Shorthand))"
+        },
+        {
+          "id": "s3/m4",
+          "span": {
+            "Start": 601,
+            "End": 605
+          },
+          "search": "\t\t\tformat := \"    must_have_one_flag+=(\\\"--%s\"\n\t\t\tif flag.Value.Type() != \"bool\" {\n\t\t\t\tformat += \"=\"\n\t\t\t}\n\t\t\tformat += cbn",
+          "replace": "\t\t\tformat := \"    must_have_one_flag+=(--%s\"\n\t\t\tif flag.Value.Type() != \"bool\" {\n\t\t\t\tformat += \"=\"\n\t\t\t}\n\t\t\tformat += \")\\n\""
+        },
+        {
+          "id": "s3/m5",
+          "span": {
+            "Start": 648,
+            "End": 648
+          },
+          "search": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    noun_aliases+=(%q)\\n\", value))",
+          "replace": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    noun_aliases+=(\\\"%s\\\")\\n\", value))"
+        },
+        {
+          "id": "s4/m1",
+          "span": {
+            "Start": 453,
+            "End": 453
+          },
+          "search": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    commands+=(%q)\\n\", c.Name()))",
+          "replace": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    commands+=(%s)\\n\", c.Name()))"
+        },
+        {
+          "id": "s4/m2",
+          "span": {
+            "Start": 424,
+            "End": 424
+          },
+          "search": "    local commands=(\"%[1]s\")",
+          "replace": "    local commands=(%[1]s)"
+        },
+        {
+          "id": "s4/m3",
+          "span": {
+            "Start": 706,
+            "End": 708
+          },
+          "search": "\tdefer outFile.Close()\n\n\treturn c.GenBashCompletion(outFile)",
+          "replace": "\tdefer outFile.Close()\n\n\treturn err"
+        },
+        {
+          "id": "s5/m1",
+          "span": {
+            "Start": 531,
+            "End": 531
+          },
+          "search": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    local_nonpersistent_flags+=(\\\"-%s\\\")\\n\", flag.Shorthand))",
+          "replace": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    local_nonpersistent_flags+=(-%s)\\n\", flag.Shorthand))"
+        },
+        {
+          "id": "s5/m2",
+          "span": {
+            "Start": 525,
+            "End": 525
+          },
+          "search": "\tformat := \"    local_nonpersistent_flags+=(\\\"--%[1]s\" + cbn",
+          "replace": "\tformat := \"    local_nonpersistent_flags+=(--%[1]s)\\n\""
+        },
+        {
+          "id": "s5/m3",
+          "span": {
+            "Start": 60,
+            "End": 61
+          },
+          "search": "        [[ $w = \"$word\" ]] \u0026\u0026 return\n        index=$((index+1))",
+          "replace": "        [[ $w = $word ]] \u0026\u0026 return\n        index=$((index+1))"
+        },
+        {
+          "id": "s5/m4",
+          "span": {
+            "Start": 70,
+            "End": 72
+          },
+          "search": "        [[ $w = \"$word\" ]] \u0026\u0026 return\n    done\n    return 1",
+          "replace": "        [[ $w = $word ]] \u0026\u0026 return\n    done\n    return 1"
+        },
+        {
+          "id": "s5/m5",
+          "span": {
+            "Start": 544,
+            "End": 546
+          },
+          "search": "\t\tif flag.Annotations == nil {\n\t\t\tflag.Annotations = map[string][]string{}\n\t\t}",
+          "replace": "\t\tif flag.Annotations == nil || len(flag.Annotations) \u003e 0 {\n\t\t\tflag.Annotations = map[string][]string{}\n\t\t}"
+        },
+        {
+          "id": "s6/m1",
+          "span": {
+            "Start": 622,
+            "End": 622
+          },
+          "search": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    must_have_one_noun+=(%q)\\n\", value))",
+          "replace": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    must_have_one_noun+=(%s)\\n\", value))"
+        },
+        {
+          "id": "s6/m2",
+          "span": {
+            "Start": 638,
+            "End": 638
+          },
+          "search": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"        command_aliases+=(%q)\\n\", value))",
+          "replace": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"        command_aliases+=(%s)\\n\", value))"
+        },
+        {
+          "id": "s6/m3",
+          "span": {
+            "Start": 639,
+            "End": 639
+          },
+          "search": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"        aliashash[%q]=%q\\n\", value, cmd.Name()))",
+          "replace": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"        aliashash[%s]=%q\\n\", value, cmd.Name()))"
+        },
+        {
+          "id": "s6/m4",
+          "span": {
+            "Start": 622,
+            "End": 622
+          },
+          "search": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    must_have_one_noun+=(%q)\\n\", value))",
+          "replace": "\t\tWriteStringAndCheck(buf, fmt.Sprintf(\"    must_have_one_noun+=(\\\"%s\\\")\\n\", value))"
+        },
+        {
+          "id": "s7/m1",
+          "span": {
+            "Start": 510,
+            "End": 514
+          },
+          "search": "\tformat := \"    flags+=(\\\"--%s\"\n\tif len(flag.NoOptDefVal) == 0 {\n\t\tformat += \"=\"\n\t}\n\tformat += cbn",
+          "replace": "\tformat := \"    flags+=(--%s\"\n\tif len(flag.NoOptDefVal) == 0 {\n\t\tformat += \"=\"\n\t}\n\tformat += \")\\n\""
+        },
+        {
+          "id": "s7/m2",
+          "span": {
+            "Start": 517,
+            "End": 517
+          },
+          "search": "\t\tformat = \"    two_word_flags+=(\\\"--%s\" + cbn",
+          "replace": "\t\tformat = \"    two_word_flags+=(--%s)\\n\""
+        },
+        {
+          "id": "s7/m3",
+          "span": {
+            "Start": 503,
+            "End": 503
+          },
+          "search": "\tformat += \"flags+=(\\\"-%s\" + cbn",
+          "replace": "\tformat += \"flags+=(-%s)\\n\""
+        },
+        {
+          "id": "s7/m4",
+          "span": {
+            "Start": 512,
+            "End": 516
+          },
+          "search": "\t\tformat += \"=\"\n\t}\n\tformat += cbn\n\tWriteStringAndCheck(buf, fmt.Sprintf(format, name))\n\tif len(flag.NoOptDefVal) == 0 {",
+          "replace": "\t\tformat += \"=\"\n\t}\n\tformat += \")\\n\"\n\tWriteStringAndCheck(buf, fmt.Sprintf(format, name))\n\tif len(flag.NoOptDefVal) == 0 {"
+        },
+        {
+          "id": "s7/m5",
+          "span": {
+            "Start": 498,
+            "End": 498
+          },
+          "search": "\tname := flag.Shorthand",
+          "replace": "\tname := \"\\\"\" + flag.Shorthand"
+        }
+      ]
+    },
+    "command.go": {
+      "parent_sha256": "f79613721ad04c9b438dfb30fe0ac3deca85c487658b0aa04a1ae6e4395bfd90",
+      "mutants": [
+        {
+          "id": "s0/m1",
+          "span": {
+            "Start": 968,
+            "End": 970
+          },
+          "search": "\tif err := c.ValidateArgs(argWoFlags); err != nil {\n\t\treturn err\n\t}",
+          "replace": "\tif err := c.ValidateArgs(argWoFlags); err != nil {\n\t\tc.Println(err)\n\t}"
+        },
+        {
+          "id": "s0/m2",
+          "span": {
+            "Start": 986,
+            "End": 988
+          },
+          "search": "\t\t\tif err := p.PersistentPreRunE(c, argWoFlags); err != nil {\n\t\t\t\treturn err\n\t\t\t}",
+          "replace": "\t\t\tif err := p.PersistentPreRunE(c, argWoFlags); err != nil {\n\t\t\t\tc.Println(err)\n\t\t\t}"
+        },
+        {
+          "id": "s0/m3",
+          "span": {
+            "Start": 1000,
+            "End": 1002
+          },
+          "search": "\t\tif err := c.PreRunE(c, argWoFlags); err != nil {\n\t\t\treturn err\n\t\t}",
+          "replace": "\t\tif err := c.PreRunE(c, argWoFlags); err != nil {\n\t\t\treturn nil\n\t\t}"
+        },
+        {
+          "id": "s0/m4",
+          "span": {
+            "Start": 1007,
+            "End": 1009
+          },
+          "search": "\tif err := c.ValidateRequiredFlags(); err != nil {\n\t\treturn err\n\t}",
+          "replace": "\tif err := c.ValidateRequiredFlags(); err != nil {\n\t\tc.Println(err)\n\t}"
+        },
+        {
+          "id": "s0/m5",
+          "span": {
+            "Start": 1010,
+            "End": 1012
+          },
+          "search": "\tif err := c.ValidateFlagGroups(); err != nil {\n\t\treturn err\n\t}",
+          "replace": "\tif err := c.ValidateFlagGroups(); err != nil \u0026\u0026 c.RunE == nil {\n\t\treturn err\n\t}"
+        },
+        {
+          "id": "s1/m1",
+          "span": {
+            "Start": 776,
+            "End": 776
+          },
+          "search": "\t\treturn commandFound, a, legacyArgs(commandFound, stripFlags(a, commandFound))",
+          "replace": "\t\t_ = legacyArgs(commandFound, stripFlags(a, commandFound))\n\t\treturn commandFound, a, nil"
+        },
+        {
+          "id": "s1/m2",
+          "span": {
+            "Start": 775,
+            "End": 776
+          },
+          "search": "\tif commandFound.Args == nil {\n\t\treturn commandFound, a, legacyArgs(commandFound, stripFlags(a, commandFound))",
+          "replace": "\tif commandFound.Args != nil {\n\t\treturn commandFound, a, legacyArgs(commandFound, stripFlags(a, commandFound))"
+        },
+        {
+          "id": "s1/m3",
+          "span": {
+            "Start": 776,
+            "End": 776
+          },
+          "search": "\t\treturn commandFound, a, legacyArgs(commandFound, stripFlags(a, commandFound))",
+          "replace": "\t\treturn commandFound, a, legacyArgs(commandFound, nil)"
+        },
+        {
+          "id": "s1/m4",
+          "span": {
+            "Start": 775,
+            "End": 776
+          },
+          "search": "\tif commandFound.Args == nil {\n\t\treturn commandFound, a, legacyArgs(commandFound, stripFlags(a, commandFound))",
+          "replace": "\tif commandFound.Args == nil \u0026\u0026 commandFound.HasParent() {\n\t\treturn commandFound, a, legacyArgs(commandFound, stripFlags(a, commandFound))"
+        },
+        {
+          "id": "s1/m5",
+          "span": {
+            "Start": 775,
+            "End": 776
+          },
+          "search": "\tif commandFound.Args == nil {\n\t\treturn commandFound, a, legacyArgs(commandFound, stripFlags(a, commandFound))",
+          "replace": "\tif commandFound.Args == nil \u0026\u0026 !commandFound.HasSubCommands() {\n\t\treturn commandFound, a, legacyArgs(commandFound, stripFlags(a, commandFound))"
+        },
+        {
+          "id": "s2/m1",
+          "span": {
+            "Start": 1166,
+            "End": 1169
+          },
+          "search": "\t\t\tc.Println(cmd.UsageString())\n\t\t}\n\t}\n\treturn cmd, err",
+          "replace": "\t\t\tc.Println(cmd.UsageString())\n\t\t}\n\t}\n\treturn cmd, nil"
+        },
+        {
+          "id": "s2/m2",
+          "span": {
+            "Start": 1148,
+            "End": 1148
+          },
+          "search": "\terr = cmd.execute(flags)",
+          "replace": "\t_ = cmd.execute(flags)"
+        },
+        {
+          "id": "s2/m3",
+          "span": {
+            "Start": 1152,
+            "End": 1153
+          },
+          "search": "\t\tif errors.Is(err, flag.ErrHelp) {\n\t\t\tcmd.HelpFunc()(cmd, args)",
+          "replace": "\t\tif errors.Is(err, flag.ErrHelp) || cmd.SilenceErrors {\n\t\t\tcmd.HelpFunc()(cmd, args)"
+        },
+        {
+          "id": "s2/m4",
+          "span": {
+            "Start": 1885,
+            "End": 1888
+          },
+          "search": "\t\tc.Print(c.flagErrorBuf.String())\n\t}\n\n\treturn err",
+          "replace": "\t\tc.Print(c.flagErrorBuf.String())\n\t}\n\n\treturn nil"
+        },
+        {
+          "id": "s2/m5",
+          "span": {
+            "Start": 555,
+            "End": 557
+          },
+          "search": "\treturn func(c *Command, err error) error {\n\t\treturn err\n\t}",
+          "replace": "\treturn func(c *Command, err error) error {\n\t\treturn nil\n\t}"
+        },
+        {
+          "id": "s3/m1",
+          "span": {
+            "Start": 704,
+            "End": 705
+          },
+          "search": "\t\tcase s != \"\" \u0026\u0026 !strings.HasPrefix(s, \"-\"):\n\t\t\tcommands = append(commands, s)",
+          "replace": "\t\tcase s != \"\" \u0026\u0026 !strings.HasPrefix(s, \"-\"):\n\t\t\t_ = s"
+        },
+        {
+          "id": "s3/m2",
+          "span": {
+            "Start": 704,
+            "End": 704
+          },
+          "search": "\t\tcase s != \"\" \u0026\u0026 !strings.HasPrefix(s, \"-\"):",
+          "replace": "\t\tcase s != \"\" \u0026\u0026 strings.HasPrefix(s, \"-\"):"
+        },
+        {
+          "id": "s3/m3",
+          "span": {
+            "Start": 675,
+            "End": 680
+          },
+          "search": "\tif len(args) == 0 {\n\t\treturn args\n\t}\n\tc.mergePersistentFlags()\n\n\tcommands := []string{}",
+          "replace": "\tif len(args) != 0 {\n\t\treturn []string{}\n\t}\n\tc.mergePersistentFlags()\n\n\tcommands := []string{}"
+        },
+        {
+          "id": "s3/m4",
+          "span": {
+            "Start": 698,
+            "End": 700
+          },
+          "search": "\t\t\tif len(args) \u003c= 1 {\n\t\t\t\tbreak Loop\n\t\t\t} else {",
+          "replace": "\t\t\tif len(args) \u003e= 1 {\n\t\t\t\tbreak Loop\n\t\t\t} else {"
+        },
+        {
+          "id": "s3/m5",
+          "span": {
+            "Start": 700,
+            "End": 703
+          },
+          "search": "\t\t\t} else {\n\t\t\t\targs = args[1:]\n\t\t\t\tcontinue\n\t\t\t}",
+          "replace": "\t\t\t} else {\n\t\t\t\targs = args[:0]\n\t\t\t\tcontinue\n\t\t\t}"
+        },
+        {
+          "id": "s4/m1",
+          "span": {
+            "Start": 1174,
+            "End": 1177
+          },
+          "search": "\t\treturn ArbitraryArgs(c, args)\n\t}\n\treturn c.Args(c, args)\n}",
+          "replace": "\t\treturn ArbitraryArgs(c, args)\n\t}\n\t_ = c.Args(c, args)\n\treturn nil\n}"
+        },
+        {
+          "id": "s4/m2",
+          "span": {
+            "Start": 1174,
+            "End": 1177
+          },
+          "search": "\t\treturn ArbitraryArgs(c, args)\n\t}\n\treturn c.Args(c, args)\n}",
+          "replace": "\t\treturn ArbitraryArgs(c, args)\n\t}\n\treturn ArbitraryArgs(c, args)\n}"
+        },
+        {
+          "id": "s4/m3",
+          "span": {
+            "Start": 1174,
+            "End": 1177
+          },
+          "search": "\t\treturn ArbitraryArgs(c, args)\n\t}\n\treturn c.Args(c, args)\n}",
+          "replace": "\t\treturn ArbitraryArgs(c, args)\n\t}\n\tif err := c.Args(c, args); err != nil \u0026\u0026 len(args) \u003e 0 {\n\t\treturn err\n\t}\n\treturn nil\n}"
+        },
+        {
+          "id": "s4/m4",
+          "span": {
+            "Start": 1899,
+            "End": 1901
+          },
+          "search": "\tc.updateParentsPflags()\n\tc.Flags().AddFlagSet(c.PersistentFlags())\n\tc.Flags().AddFlagSet(c.parentsPflags)",
+          "replace": "\tc.updateParentsPflags()\n\tc.Flags().AddFlagSet(c.parentsPflags)"
+        },
+        {
+          "id": "s4/m5",
+          "span": {
+            "Start": 1900,
+            "End": 1902
+          },
+          "search": "\tc.Flags().AddFlagSet(c.PersistentFlags())\n\tc.Flags().AddFlagSet(c.parentsPflags)\n}",
+          "replace": "\tc.Flags().AddFlagSet(c.PersistentFlags())\n}"
+        },
+        {
+          "id": "s5/m1",
+          "span": {
+            "Start": 1347,
+            "End": 1348
+          },
+          "search": "\t\tcmds[i].parent = c\n\t\t// update max lengths",
+          "replace": "\t\t// update max lengths"
+        },
+        {
+          "id": "s5/m2",
+          "span": {
+            "Start": 885,
+            "End": 888
+          },
+          "search": "\tif c.HasParent() {\n\t\tfn(c.Parent())\n\t\tc.Parent().VisitParents(fn)\n\t}",
+          "replace": "\tif c.HasParent() {\n\t\tc.Parent().VisitParents(fn)\n\t}"
+        },
+        {
+          "id": "s5/m3",
+          "span": {
+            "Start": 1892,
+            "End": 1894
+          },
+          "search": "func (c *Command) Parent() *Command {\n\treturn c.parent\n}",
+          "replace": "func (c *Command) Parent() *Command {\n\tif c.parent != nil \u0026\u0026 (c.parent.PersistentPreRunE != nil || c.parent.PersistentPreRun != nil) {\n\t\treturn c.parent.parent\n\t}\n\treturn c.parent\n}"
+        },
+        {
+          "id": "s5/m4",
+          "span": {
+            "Start": 1347,
+            "End": 1348
+          },
+          "search": "\t\tcmds[i].parent = c\n\t\t// update max lengths",
+          "replace": "\t\tcmds[i].parent = c.parent\n\t\t// update max lengths"
+        },
+        {
+          "id": "s5/m5",
+          "span": {
+            "Start": 885,
+            "End": 888
+          },
+          "search": "\tif c.HasParent() {\n\t\tfn(c.Parent())\n\t\tc.Parent().VisitParents(fn)\n\t}",
+          "replace": "\tif c.HasParent() {\n\t\tfn(c.Parent())\n\t}"
+        },
+        {
+          "id": "s6/m1",
+          "span": {
+            "Start": 1070,
+            "End": 1073
+          },
+          "search": "func (c *Command) Execute() error {\n\t_, err := c.ExecuteC()\n\treturn err\n}",
+          "replace": "func (c *Command) Execute() error {\n\t_, err := c.ExecuteC()\n\t_ = err\n\treturn nil\n}"
+        },
+        {
+          "id": "s6/m2",
+          "span": {
+            "Start": 1070,
+            "End": 1073
+          },
+          "search": "func (c *Command) Execute() error {\n\t_, err := c.ExecuteC()\n\treturn err\n}",
+          "replace": "func (c *Command) Execute() error {\n\tcmd, err := c.ExecuteC()\n\tif cmd != nil {\n\t\treturn nil\n\t}\n\treturn err\n}"
+        },
+        {
+          "id": "s6/m3",
+          "span": {
+            "Start": 854,
+            "End": 857
+          },
+          "search": "\t\tif err := c.ParseFlags(flags); err != nil {\n\t\t\treturn nil, args, err\n\t\t}\n\t\treturn cmd.Traverse(args[i+1:])",
+          "replace": "\t\t_ = c.ParseFlags(flags)\n\t\treturn cmd.Traverse(args[i+1:])"
+        },
+        {
+          "id": "s6/m4",
+          "span": {
+            "Start": 854,
+            "End": 856
+          },
+          "search": "\t\tif err := c.ParseFlags(flags); err != nil {\n\t\t\treturn nil, args, err\n\t\t}",
+          "replace": "\t\tif err := c.ParseFlags(flags); err != nil {\n\t\t\treturn c, args, nil\n\t\t}"
+        },
+        {
+          "id": "s6/m5",
+          "span": {
+            "Start": 1070,
+            "End": 1073
+          },
+          "search": "func (c *Command) Execute() error {\n\t_, err := c.ExecuteC()\n\treturn err\n}",
+          "replace": "func (c *Command) Execute() error {\n\t_, err := c.ExecuteC()\n\tif err != nil \u0026\u0026 !c.SilenceErrors {\n\t\treturn err\n\t}\n\treturn nil\n}"
+        },
+        {
+          "id": "s7/m1",
+          "span": {
+            "Start": 1197,
+            "End": 1199
+          },
+          "search": "\tif len(missingFlagNames) \u003e 0 {\n\t\treturn fmt.Errorf(`required flag(s) \"%s\" not set`, strings.Join(missingFlagNames, `\", \"`))\n\t}",
+          "replace": "\tif len(missingFlagNames) \u003e 1 {\n\t\treturn fmt.Errorf(`required flag(s) \"%s\" not set`, strings.Join(missingFlagNames, `\", \"`))\n\t}"
+        },
+        {
+          "id": "s7/m2",
+          "span": {
+            "Start": 1192,
+            "End": 1194
+          },
+          "search": "\t\tif (requiredAnnotation[0] == \"true\") \u0026\u0026 !pflag.Changed {\n\t\t\tmissingFlagNames = append(missingFlagNames, pflag.Name)\n\t\t}",
+          "replace": "\t\tif (requiredAnnotation[0] == \"true\") \u0026\u0026 pflag.Changed {\n\t\t\tmissingFlagNames = append(missingFlagNames, pflag.Name)\n\t\t}"
+        },
+        {
+          "id": "s7/m3",
+          "span": {
+            "Start": 1181,
+            "End": 1186
+          },
+          "search": "\tif c.DisableFlagParsing {\n\t\treturn nil\n\t}\n\n\tflags := c.Flags()\n\tmissingFlagNames := []string{}",
+          "replace": "\tif !c.DisableFlagParsing {\n\t\treturn nil\n\t}\n\n\tflags := c.Flags()\n\tmissingFlagNames := []string{}"
+        },
+        {
+          "id": "s7/m4",
+          "span": {
+            "Start": 1062,
+            "End": 1065
+          },
+          "search": "func (c *Command) ExecuteContext(ctx context.Context) error {\n\tc.ctx = ctx\n\treturn c.Execute()\n}",
+          "replace": "func (c *Command) ExecuteContext(ctx context.Context) error {\n\tc.ctx = ctx\n\t_ = c.Execute()\n\treturn nil\n}"
+        },
+        {
+          "id": "s7/m5",
+          "span": {
+            "Start": 1198,
+            "End": 1200
+          },
+          "search": "\t\treturn fmt.Errorf(`required flag(s) \"%s\" not set`, strings.Join(missingFlagNames, `\", \"`))\n\t}\n\treturn nil",
+          "replace": "\t\t_ = fmt.Errorf(`required flag(s) \"%s\" not set`, strings.Join(missingFlagNames, `\", \"`))\n\t}\n\treturn nil"
+        }
+      ]
+    }
+  }
+}
